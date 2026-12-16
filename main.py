@@ -36,7 +36,7 @@ def recipe_text() -> str:
 
 def serve() -> None:
     text = recipe_text()
-    if not 1 <= len(text) <= 600:
+    if not text.strip() or not 1 <= len(text) <= 600:
         raise ValueError(f"recipe is {len(text)} chars; gate allows 1-600")
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
     os.makedirs(folder, exist_ok=True)
